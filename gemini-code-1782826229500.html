@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inter Medics Healthcare - Enterprise POS & Inventory Suite</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            color: #334155;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 40px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-success { background-color: var(--success); color: white; }
+        .btn-danger { background-color: var(--danger); color: white; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            padding: 8px 10px;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .customer-chip-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .customer-chip {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #bae6fd;
+        }
+
+        .customer-chip:hover {
+            background: #bae6fd;
+        }
+
+        .cart-summary {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 10px;
+            border-top: 2px dashed #e2e8f0;
+            color: #0f172a;
+        }
+
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        #print-area {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 8mm 10mm 8mm 10mm;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 98%;
+                background: white;
+                color: black;
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+            }
+            .print-header-layout {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 2px solid #000;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+            }
+            .print-logo-box {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            .large-print-logo {
+                width: 65px;
+                height: 65px;
+                object-fit: contain;
+            }
+            .print-company-titles h1 {
+                font-size: 24px !important; 
+                font-weight: 800;
+                color: #000;
+                margin: 0;
+            }
+            .print-company-titles p {
+                font-size: 11px !important;
+                color: #334155;
+                margin-top: 1px;
+                line-height: 1.2;
+            }
+            .billing-info-grid {
+                display: grid;
+                grid-template-columns: 1.3fr 0.7fr;
+                gap: 10px;
+                margin-bottom: 10px;
+                background: #f8fafc !important;
+                padding: 10px;
+                border-radius: 4px;
+                border: 1px solid #cbd5e1;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .billing-info-grid p, .billing-info-grid h3 {
+                font-size: 11px !important;
+            }
+            #print-customer-name {
+                font-size: 12px !important;
+                font-weight: bold;
+            }
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 5px;
+                margin-bottom: 10px;
+            }
+            .print-table th {
+                background-color: #f1f5f9 !important;
+                border: 1px solid #000;
+                padding: 5px 6px;
+                color: #000;
+                font-weight: bold;
+                font-size: 11px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-table td {
+                border: 1px solid #cbd5e1;
+                padding: 4px 6px;
+                font-size: 11px;
+            }
+            .print-footer-container {
+                position: absolute;
+                bottom: 10px;
+                left: 0;
+                width: 100%;
+            }
+            .sign-row {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 40px;
+            }
+            .sign-line {
+                width: 160px;
+                border-top: 1px solid #000;
+                text-align: center;
+                font-size: 11px;
+                font-weight: bold;
+                padding-top: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-brand">
+            <div class="logo-container" id="system-logo-view">
+                <span style="font-size: 10px; color: #94a3b8; text-align: center;">No Logo</span>
+            </div>
+            <div>
+                <h1 style="font-size: 22px; letter-spacing: 0.5px;">Inter Medics Healthcare (Pvt) Ltd</h1>
+                <p style="font-size: 12px; color: #cbd5e1;">Old Veyangoda Road, Humbutiyawa, Nittambuwa, Sri Lanka</p>
+            </div>
+        </div>
+        <div style="text-align: right; font-size: 12px; color: #cbd5e1;">
+            <p>📞 0740935482 | 0454106519</p>
+            <p>✉️ imedicshealthcare@gmail.com</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div>
+            <div class="card">
+                <h2>Point of Sale Checkout</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cust-name">Customer Name / Institution (Bill To)</label>
+                        <input type="text" id="cust-name" placeholder="e.g. Azone Pharmacy">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-sale-type">Sale Type / Settlement Format</label>
+                        <select id="cust-sale-type">
+                            <option value="Credit Sale">Credit Sale</option>
+                            <option value="Cash Sale">Cash Sale</option>
+                            <option value="Cheque">Cheque Settlement</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cust-address">Customer Delivery Address</label>
+                    <textarea id="cust-address" placeholder="Enter full recipient delivery address details..."></textarea>
+                </div>
+
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <label style="margin: 0;">👤 Quick Select Address Book Registry:</label>
+                    <button class="btn btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="saveCurrentCustomer()">💾 Bookmark Client Address</button>
+                </div>
+                <div class="customer-chip-list" id="customer-chips-pool"></div>
+
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 15px 0;">
+
+                <div class="form-group">
+                    <label for="search-product" style="color: var(--primary); font-weight: bold;">🔎 Live Inventory Index Lookup</label>
+                    <input type="text" id="search-product" placeholder="Type specific medical item name to search..." list="product-suggestions" oninput="handleSearchSelect(this)">
+                    <datalist id="product-suggestions"></datalist>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Specification</th>
+                                <th style="width: 80px; text-align: center;">Qty</th>
+                                <th>Unit Price</th>
+                                <th>Subtotal</th>
+                                <th style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="cart-summary">
+                    Grand Total: LKR <span id="cart-total">0.00</span>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-success" onclick="processInvoice('Receipt')">🖨️ Print Invoice / Receipt</button>
+                    <button class="btn btn-primary" onclick="processInvoice('Quotation')">📄 Get Quotation</button>
+                    <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="card">
+                <h2>⚙️ Corporate Branding Configuration</h2>
+                <div class="form-group">
+                    <label>Upload Business Logo (PNG / JPG File)</label>
+                    <input type="file" id="logo-uploader" accept="image/*" onchange="uploadLogoEngine(this)">
+                    <button class="btn btn-danger" style="width: 100%; margin-top: 8px; padding: 4px; font-size:11px;" onclick="purgeSavedLogo()">🗑️ Delete Custom Logo File</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Create Master Product Entry</h2>
+                <form id="product-form" onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label>Item Name & Form Factor Specs</label>
+                        <input type="text" id="p-name" required placeholder="Gauze Bandage W.O.W 2.5-5 yard">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group">
+                            <label>Stock Qty</label>
+                            <input type="number" id="p-qty" required min="0" placeholder="3000">
+                        </div>
+                        <div class="form-group">
+                            <label>Unit Price (LKR)</label>
+                            <input type="number" id="p-price" required step="0.01" min="0" placeholder="45.00">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 5px;">➕ Commit Item to Master Stock Pool</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Real-time Inventory Database Table</h2>
+                <div class="table-wrapper" style="max-height: 200px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Matrix</th>
+                                <th style="width: 70px;">Stock</th>
+                                <th style="width: 80px;">Price</th>
+                                <th style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-rows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="width: 100%;">
+        <h2>👥 Address Book & Customer Directory Management</h2>
+        <div class="table-wrapper" style="max-height: 200px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client / Corporate Institution Profile Name</th>
+                        <th>Registered Delivery Address Routing Matrix</th>
+                        <th style="width: 130px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="directory-table-rows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="border: none; margin: 0; padding: 0;">📊 Sales History & Operational Reports Log</h2>
+            <button class="btn btn-danger" style="padding: 5px 12px; font-size: 12px;" onclick="clearAllSalesLogs()">⚠️ Wipe Entire Audit Log</button>
+        </div>
+        <div class="table-wrapper" style="max-height: 200px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice ID</th>
+                        <th>Timestamp</th>
+                        <th>Scope</th>
+                        <th>Recipient</th>
+                        <th>Payment Struct</th>
+                        <th>Final Balance</th>
+                        <th style="width: 65px; text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-report-rows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="print-area">
+        <div class="print-header-layout">
+            <div class="print-logo-box">
+                <div id="print-logo-wrapper"></div>
+                <div class="print-company-titles">
+                    <h1>Inter Medics Healthcare (Pvt) Ltd</h1>
+                    <p>Old Veyangoda Road, Humbutiyawa, Nittambuwa, Sri Lanka | 11880 Nittambuwa</p>
+                    <p style="font-weight: 600;">Phone: 0740935482, 0454106519 &nbsp;|&nbsp; Email: imedicshealthcare@gmail.com</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="print-doc-type" style="text-align: center; font-size: 16px; font-weight: 800; border: none; margin-bottom: 8px; padding: 0; letter-spacing: 3px; color: #000; text-transform: uppercase;"></h2>
+
+        <div class="billing-info-grid">
+            <div>
+                <h3 style="font-size: 10px; text-transform: uppercase; color: #475569; margin-bottom: 2px; letter-spacing: 0.5px;">Bill To:</h3>
+                <p id="print-customer-name"></p>
+                <p style="white-space: pre-wrap; margin-top: 1px; line-height: 1.2;" id="print-customer-address"></p>
+            </div>
+            <div style="text-align: right; line-height: 1.4; border-left: 1px solid #cbd5e1; padding-left: 12px;">
+                <p><strong>Invoice No:</strong> <span id="print-invoice-no" style="font-family: monospace; font-weight: bold;"></span></p>
+                <p><strong>Date:</strong> <span id="print-date"></span></p>
+                <p><strong>Status:</strong> <span id="print-payment-status" style="font-weight: 600;"></span></p>
+            </div>
+        </div>
+
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th style="width: 35px; text-align: center;">#</th>
+                    <th>Item Description Matrix</th>
+                    <th style="text-align: center; width: 80px;">Quantity</th>
+                    <th style="text-align: right; width: 110px;">Unit Price</th>
+                    <th style="text-align: right; width: 120px;">Total</th>
+                </tr>
+            </thead>
+            <tbody id="print-items-body"></tbody>
+        </table>
+
+        <div class="print-footer-container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid #000; padding-top: 4px;">
+                <div style="font-size: 11px;">
+                    <p><strong>Settlement Format:</strong> <span id="print-method-footer"></span></p>
+                </div>
+                <div style="text-align: right; min-width: 220px;">
+                    <p style="font-size: 15px; font-weight: bold; border-bottom: 3px double #000;">Grand Total: <span id="print-grand-total"></span></p>
+                </div>
+            </div>
+
+            <div class="sign-row">
+                <div class="sign-line">Issued By</div>
+                <div class="sign-line">Received By</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let db = JSON.parse(localStorage.getItem('inter_medics_db')) || [
+            { id: 1, name: "Gauze Bandage W.O.W 2.5-5 yard", qty: 3000, price: 45.00 },
+            { id: 2, name: "Paracetamol 500mg", qty: 1200, price: 3.50 }
+        ];
+        let salesHistory = JSON.parse(localStorage.getItem('inter_medics_sales_history')) || [];
+        let customers = JSON.parse(localStorage.getItem('inter_medics_customers')) || [];
+        let logoBase64 = localStorage.getItem('inter_medics_logo') || "";
+        let cart = [];
+
+        window.onload = function() {
+            renderInventory();
+            renderSalesReport();
+            renderCustomers();
+            updateDatalist();
+            displayLogo();
+        };
+
+        // FIXED LOGO COMPRESSION LOADER
+        function uploadLogoEngine(input) {
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let img = new Image();
+                    img.onload = function() {
+                        let canvas = document.createElement('canvas');
+                        let ctx = canvas.getContext('2d');
+                        
+                        // Enforce optimal system memory bounding sizes
+                        let maxW = 200;
+                        let scale = maxW / img.width;
+                        canvas.width = maxW;
+                        canvas.height = img.height * scale;
+                        
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        logoBase64 = canvas.toDataURL('image/png');
+                        
+                        localStorage.setItem('inter_medics_logo', logoBase64);
+                        displayLogo();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function purgeSavedLogo() {
+            if(confirm("Delete your custom logo?")) {
+                logoBase64 = "";
+                localStorage.removeItem('inter_medics_logo');
+                displayLogo();
+                document.getElementById('logo-uploader').value = "";
+            }
+        }
+
+        function displayLogo() {
+            let view = document.getElementById('system-logo-view');
+            let printWrapper = document.getElementById('print-logo-wrapper');
+            if(logoBase64) {
+                view.innerHTML = `<img src="${logoBase64}" alt="Logo">`;
+                printWrapper.innerHTML = `<img src="${logoBase64}" class="large-print-logo" alt="Logo">`;
+            } else {
+                view.innerHTML = `<span style="font-size: 10px; color:#94a3b8;">No Logo</span>`;
+                printWrapper.innerHTML = "";
+            }
+        }
+
+        // FIXED MASTER INVENTORY DATA BINDING SYNC
+        function commitDB() { 
+            localStorage.setItem('inter_medics_db', JSON.stringify(db)); 
+            updateDatalist(); 
+        }
+        function commitSalesLog() { localStorage.setItem('inter_medics_sales_history', JSON.stringify(salesHistory)); renderSalesReport(); }
+
+        function addProduct(e) {
+            e.preventDefault();
+            let name = document.getElementById('p-name').value.trim();
+            let qty = parseInt(document.getElementById('p-qty').value);
+            let price = parseFloat(document.getElementById('p-price').value);
+
+            db.push({ id: Date.now(), name: name, qty: qty, price: price });
+            commitDB();
+            renderInventory();
+            document.getElementById('product-form').reset();
+        }
+
+        function renderInventory() {
+            let tbody = document.getElementById('inventory-rows');
+            tbody.innerHTML = '';
+            db.forEach(item => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="text" class="table-input" value="${item.name}" onchange="updateDbField(${item.id}, 'name', this.value)"></td>
+                    <td><input type="number" class="table-input" value="${item.qty}" onchange="updateDbField(${item.id}, 'qty', this.value)"></td>
+                    <td><input type="number" step="0.01" class="table-input" value="${item.price.toFixed(2)}" onchange="updateDbField(${item.id}, 'price', this.value)"></td>
+                    <td><button class="btn btn-danger" style="padding:2px 4px; font-size:10px" onclick="deleteProduct(${item.id})">✕</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateDbField(id, field, value) {
+            let item = db.find(x => x.id === id);
+            if(item) {
+                if(field === 'qty') item.qty = parseInt(value) || 0;
+                else if(field === 'price') item.price = parseFloat(value) || 0;
+                else item.name = value.trim();
+                
+                // CRITICAL FIX: Save instantly back to browser memory matrix before rendering updates
+                commitDB();
+                updateDatalist();
+            }
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Permanently remove this item entry from master database?")) {
+                db = db.filter(x => x.id !== id);
+                commitDB();
+                renderInventory();
+            }
+        }
+
+        function renderCustomers() {
+            let pool = document.getElementById('customer-chips-pool');
+            let table = document.getElementById('directory-table-rows');
+            pool.innerHTML = '';
+            table.innerHTML = '';
+
+            customers.forEach(c => {
+                let chip = document.createElement('div');
+                chip.className = 'customer-chip';
+                chip.innerHTML = `👤 ${c.name}`;
+                chip.onclick = () => {
+                    document.getElementById('cust-name').value = c.name;
+                    document.getElementById('cust-address').value = c.address;
+                };
+                pool.appendChild(chip);
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="text" class="table-input" style="font-weight:bold;" value="${c.name}" onchange="updateCustomerField(${c.id}, 'name', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${c.address}" onchange="updateCustomerField(${c.id}, 'address', this.value)"></td>
+                    <td style="text-align:center;">
+                        <button class="btn btn-danger" style="padding:2px 6px; font-size:11px;" onclick="deleteCustomer(${c.id})">Drop Card</button>
+                    </td>
+                `;
+                table.appendChild(tr);
+            });
+        }
+
+        function saveCurrentCustomer() {
+            let name = document.getElementById('cust-name').value.trim();
+            let addr = document.getElementById('cust-address').value.trim();
+            if(!name || !addr) { alert("Please input name and address before bookmarking."); return; }
+            
+            customers.push({ id: Date.now(), name: name, address: addr });
+            localStorage.setItem('inter_medics_customers', JSON.stringify(customers));
+            renderCustomers();
+        }
+
+        function updateCustomerField(id, field, val) {
+            let target = customers.find(x => x.id === id);
+            if(target) {
+                target[field] = val.trim();
+                localStorage.setItem('inter_medics_customers', JSON.stringify(customers));
+                renderCustomers();
+            }
+        }
+
+        view_has_history = false;
+        function deleteCustomer(id) {
+            if(confirm("Permanently delete this customer record?")) {
+                customers = customers.filter(x => x.id !== id);
+                localStorage.setItem('inter_medics_customers', JSON.stringify(customers));
+                renderCustomers();
+            }
+        }
+
+        function updateDatalist() {
+            let datalist = document.getElementById('product-suggestions');
+            datalist.innerHTML = '';
+            db.forEach(item => {
+                let option = document.createElement('option');
+                option.value = item.name;
+                datalist.appendChild(option);
+            });
+        }
+
+        function handleSearchSelect(inputElement) {
+            let name = inputElement.value;
+            let product = db.find(x => x.name.toLowerCase() === name.toLowerCase());
+            if(product) {
+                let cartItem = cart.find(x => x.id === product.id);
+                if(cartItem) { cartItem.quantity += 1; } 
+                else { cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 }); }
+                renderCart();
+                inputElement.value = '';
+            }
+        }
+
+        function renderCart() {
+            let tbody = document.getElementById('cart-rows');
+            tbody.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                let rowTotal = item.price * item.quantity;
+                total += rowTotal;
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.name}</strong></td>
+                    <td><input type="number" min="1" value="${item.quantity}" class="table-input" style="border: 1px solid #ddd; text-align:center;" onchange="updateCartQty(${item.id}, this.value)"></td>
+                    <td>${item.price.toFixed(2)}</td>
+                    <td><strong>${rowTotal.toFixed(2)}</strong></td>
+                    <td><button class="btn btn-danger" style="padding: 2px 6px; font-size:12px" onclick="removeFromCart(${item.id})">✕</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('cart-total').innerText = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function updateCartQty(id, qty) {
+            let item = cart.find(x => x.id === id);
+            if(item) { item.quantity = parseInt(qty) || 1; renderCart(); }
+        }
+
+        function removeFromCart(id) { cart = cart.filter(x => x.id !== id); renderCart(); }
+        function clearCart() { cart = []; renderCart(); }
+
+        function renderSalesReport() {
+            let tbody = document.getElementById('sales-report-rows');
+            if(salesHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">No transaction history saved.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = '';
+            [...salesHistory].reverse().forEach((sale) => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><code>${sale.invoiceNo}</code></td>
+                    <td><small>${sale.date}</small></td>
+                    <td><span style="padding:2px 6px; font-size:11px; font-weight:bold; border-radius:4px; background:${sale.type === 'Receipt' ? '#dcfce7;color:#15803d':'#e0f2fe;color:#0369a1'}">${sale.type}</span></td>
+                    <td><strong>${sale.customer}</strong></td>
+                    <td><small>${sale.paymentMethod}</small></td>
+                    <td><strong>LKR ${sale.total.toLocaleString('en-US', {minimumFractionDigits: 2})}</strong></td>
+                    <td style="text-align:center;"><button class="btn btn-danger" style="padding: 2px 6px; font-size: 11px;" onclick="deleteSalesRecord('${sale.invoiceNo}')">Delete</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteSalesRecord(invoiceNo) {
+            if(confirm(`Are you sure you want to delete record ${invoiceNo}?`)) {
+                salesHistory = salesHistory.filter(x => x.invoiceNo !== invoiceNo);
+                commitSalesLog();
+            }
+        }
+
+        function clearAllSalesLogs() {
+            if(confirm("Wipe out all records permanently?")) {
+                salesHistory = [];
+                commitSalesLog();
+            }
+        }
+
+        function processInvoice(type) {
+            if(cart.length === 0) { alert("Checkout list is currently empty."); return; }
+
+            let custName = document.getElementById('cust-name').value.trim() || "General Customer";
+            let custAddr = document.getElementById('cust-address').value.trim() || "N/A";
+            let saleMethod = document.getElementById('cust-sale-type').value;
+
+            let yearCode = new Date().getFullYear().toString().substring(2);
+            let invoiceNum = `IMH-${yearCode}-200-${Math.floor(100000 + Math.random() * 900000)}`;
+            let currentDateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
+
+            document.getElementById('print-doc-type').innerText = type === 'Receipt' ? 'INVOICE' : 'QUOTATION';
+            document.getElementById('print-customer-name').innerText = custName;
+            document.getElementById('print-customer-address').innerText = custAddr;
+            document.getElementById('print-invoice-no').innerText = invoiceNum;
+            document.getElementById('print-date').innerText = currentDateStr;
+            document.getElementById('print-payment-status').innerText = saleMethod;
+            document.getElementById('print-method-footer').innerText = saleMethod;
+
+            let printBody = document.getElementById('print-items-body');
+            printBody.innerHTML = '';
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                let rowTotal = item.price * item.quantity;
+                grandTotal += rowTotal;
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align: center;">${index + 1}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td style="text-align: center;">${item.quantity}</td>
+                    <td style="text-align: right;">${item.price.toFixed(2)}</td>
+                    <td style="text-align: right;">${rowTotal.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+                `;
+                printBody.appendChild(tr);
+
+                if (type === 'Receipt') {
+                    let dbItem = db.find(x => x.id === item.id);
+                    if(dbItem) dbItem.qty = Math.max(0, dbItem.qty - item.quantity);
+                }
+            });
+
+            document.getElementById('print-grand-total').innerText = 'Rs ' + grandTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            salesHistory.push({
+                invoiceNo: invoiceNum, date: new Date().toLocaleString(), type: type,
+                customer: custName, paymentMethod: saleMethod, total: grandTotal
+            });
+
+            commitSalesLog();
+
+            if(type === 'Receipt') { commitDB(); renderInventory(); }
+
+            window.print();
+            
+            clearCart();
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-address').value = '';
+        }
+    </script>
+</body>
+</html>
